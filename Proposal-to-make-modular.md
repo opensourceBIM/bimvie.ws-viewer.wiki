@@ -20,6 +20,7 @@ var TreeModel treeModel = bimSurfer.newTreeModel();
 Create an ExtJsTree object, this object will have to be defined by the user if there is no example implementation. We intend to make 2 implementations, a Jquery/Bootstrap one and a Dojo version.
 ```
 var tree = new ExtJsTree(treeModel);
+$(body).append(tree.getDomElement()); // Something like that
 ```
 
 Create a 3D viewer based on SceneJS. There might be more implementations, for example a ThreeJS one.
@@ -27,18 +28,19 @@ Create a 3D viewer based on SceneJS. There might be more implementations, for ex
 var viewer = new SceneJsViewer(bimSurfer);
 ```
 
-Create a geometry-loader, this one uses BimServer, in theory you can create your own GeometryLoader that for example loads the data from a file/stream. This BimServer implementation uses WebSockets
+Create a ModelLoader, this one uses BimServer, in theory you can create your own ModelLoader that for example loads the data from a file/stream and parses IFC. A ModelLoader is responsible for loading the objects and their properties (things like IfcWall and the Name, GlobalId etc...).
 ```
-var bimServerGeometryLoader = new BimServerGeometryLoader();
+var modelLoader = new BimServerModelLoader(bimServerApi);
+viewer.setModelLoader(modelLoader);
 ```
 
-Tell the Viewer where to load geometry from
+Create a GeometryLoader, this one uses BimServer, in theory you can create your own GeometryLoader that for example loads the data from a file/stream. This BimServer implementation uses WebSockets
 ```
+var bimServerGeometryLoader = new BimServerGeometryLoader(bimServerApi);
 viewer.setGeometryLoader(bimServerGeometryLoader);
 ```
 
-So far we have not loaded any model-data or geometry. The idea is that the Components are responsible for triggering the loading of data, so that we do not load too much. For example if there is a view that shows the available types (Wall, Window etc...), and the user clicks on Wall, only the walls have to be loaded.
-
+So far we have not loaded any model-data or geometry. The idea is that the Components are responsible for triggering the loading of data, so that we do not load too much. For example if there is a view that shows the available types (Wall, Window etc...), and the user clicks on Wall, only the walls have to be loaded. Of course there will be implementations that just load the whole model on initialization, that's fine, but we want to allow for more fine-grained control in favor of performance (which actually _is_ an issue in browser-based viewers).
 
 Example of a 3D viewer
 ```
