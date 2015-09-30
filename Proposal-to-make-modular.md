@@ -48,6 +48,13 @@ function SceneJsViewer(){
   // A new revision is loaded, a 3D viewer might create a few scenegraph nodes to make sure objects belonging to a certain project/revision are grouped
   this.loadRevision = function(project, revision){};
 
+  // Unload a complete revision, this for example happens when a user uploads a new revision, we have to unload the old one first, then load the new one
   this.unloadRevision = function(poid, roid){};
+
+  // Visibility of a list of objects is changed, this is done with a list for performance reasons, sometimes 1000s of objects change visibility at once
+  this.objectVisibilityChanged = function(objects){};
+
+  // Cleanup
+  this.close = function(){};
 }
 ```
