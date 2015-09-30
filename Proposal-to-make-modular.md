@@ -6,28 +6,39 @@ A few notes:
 - No namespaces have been used to save space in the example code, all classes will be namespaced
 - No module-management has been used, will probably be something like requirejs, this example is really only to show the structure of the classes and how to use them
 
-```
-// A "central" object, within this object you can load multiple models, but all views are considered to be a view of the all models combined. You can of course create multiple BimSurfer objects, in this case we'll use just one.
+Create a "central" BimSurfer object, within this object you can load multiple models, but all views are considered to be a view of the all models combined. You can of course create multiple BimSurfer objects, in this case we'll use just one.
 
+```
 var bimSurfer = new BimSurfer();
-
-// Create a tree model, this tree model keeps track of the state of nodes (open/closed) etc...
-var TreeModel treeModel = bimSurfer.newTreeModel();
-
-// Create an ExtJsTree object, this object will have to be defined by the user if there is no example implementation. We intend to make 2 implementations, a Jquery/Bootstrap one and a Dojo version.
-var tree = new ExtJsTree(treeModel);
-
-// Create a 3D viewer based on SceneJS. There might be more implementations, for example a ThreeJS one.
-var viewer = new SceneJsViewer(bimSurfer);
-
-// Create a geometry-loader, this one uses BimServer, in theory you can create your own GeometryLoader that for example loads the data from a file/stream. This BimServer implementation uses WebSockets
-var bimServerGeometryLoader = new BimServerGeometryLoader();
-
-// Tell the Viewer where to load geometry from
-viewer.setGeometryLoader(bimServerGeometryLoader);
-
-// So far we have not loaded any model-data or geometry. The idea is that the Components are responsible for triggering the loading of data, so that we do not load too much. For example if there is a view that shows the available types (Wall, Window etc...), and the user clicks on Wall, only the walls have to be loaded.
 ```
+
+Create a tree model, this tree model keeps track of the state of nodes (open/closed) etc...
+```
+var TreeModel treeModel = bimSurfer.newTreeModel();
+```
+
+Create an ExtJsTree object, this object will have to be defined by the user if there is no example implementation. We intend to make 2 implementations, a Jquery/Bootstrap one and a Dojo version.
+```
+var tree = new ExtJsTree(treeModel);
+```
+
+Create a 3D viewer based on SceneJS. There might be more implementations, for example a ThreeJS one.
+```
+var viewer = new SceneJsViewer(bimSurfer);
+```
+
+Create a geometry-loader, this one uses BimServer, in theory you can create your own GeometryLoader that for example loads the data from a file/stream. This BimServer implementation uses WebSockets
+```
+var bimServerGeometryLoader = new BimServerGeometryLoader();
+```
+
+Tell the Viewer where to load geometry from
+```
+viewer.setGeometryLoader(bimServerGeometryLoader);
+```
+
+So far we have not loaded any model-data or geometry. The idea is that the Components are responsible for triggering the loading of data, so that we do not load too much. For example if there is a view that shows the available types (Wall, Window etc...), and the user clicks on Wall, only the walls have to be loaded.
+
 
 Example of a 3D viewer
 ```
