@@ -42,7 +42,7 @@ viewer.setGeometryLoader(bimServerGeometryLoader);
 
 So far we have not loaded any model-data or geometry. The idea is that the Components are responsible for triggering the loading of data, so that we do not load too much. For example if there is a view that shows the available types (Wall, Window etc...), and the user clicks on Wall, only the walls have to be loaded. Of course there will be implementations that just load the whole model on initialization, that's fine, but we want to allow for more fine-grained control in favor of performance (which actually _is_ an issue in browser-based viewers).
 
-Example of a 3D viewer
+Example of a 3D viewer (this interface is generic for all components)
 ```
 function SceneJsViewer(){
   // A new revision is loaded, a 3D viewer might create a few scenegraph nodes to make sure objects belonging to a certain project/revision are grouped
@@ -53,6 +53,13 @@ function SceneJsViewer(){
 
   // Visibility of a list of objects is changed, this is done with a list for performance reasons, sometimes 1000s of objects change visibility at once
   this.objectVisibilityChanged = function(objects){};
+
+  // A new node was selected, origin is a reference to the component from where the event originated
+  // groupId is generic name, typically a BIMserver "roid" will be used to group objects per revision
+  this.selected = function(origin, groupId, id){};
+
+  // A node was deselected
+  this.unselected = function(groupId, id){};
 
   // Cleanup
   this.close = function(){};
