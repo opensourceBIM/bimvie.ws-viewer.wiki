@@ -12,7 +12,7 @@ Create a "central" BimSurfer object, within this object you can load multiple mo
 var bimSurfer = new BimSurfer();
 ```
 
-Create a tree model, this tree model keeps track of the state of nodes (open/closed) etc...
+Create a tree model, this tree model keeps track of the tree-specific states of nodes (open/closed) etc...
 ```
 var TreeModel treeModel = bimSurfer.newTreeModel();
 ```
