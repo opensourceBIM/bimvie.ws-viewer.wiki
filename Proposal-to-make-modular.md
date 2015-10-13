@@ -72,8 +72,9 @@ function SceneJsViewer(){
 The object's used in some of the calls in the previous code section should have the following properties:
 ```
 transient: {
-  mode: 0 | 1 | 2
-}
+  mode: 0(visible) | 1(half-visible) | 2(hidden)
+},
+getOid: function(){} // Return the unique identifier of this object, can for example be ExpressID, or BIMserver ObjectID
 ```
 
 The transient object contains properties that are considered to be short-lived (e.a. not stored in a database).
