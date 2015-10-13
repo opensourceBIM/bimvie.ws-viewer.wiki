@@ -31,6 +31,11 @@ var modelLoader = new BimServerModelLoader(bimServerApi);
 viewer.setModelLoader(modelLoader);
 ```
 
+A ModelLoader should have the following functions:
+```
+
+```
+
 Create a GeometryLoader, this one uses BimServer, in theory you can create your own GeometryLoader that for example loads the data from a file/stream. This BimServer implementation uses WebSockets
 ```
 var bimServerGeometryLoader = new BimServerGeometryLoader(bimServerApi);
