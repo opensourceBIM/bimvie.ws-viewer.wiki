@@ -8,13 +8,10 @@ A few notes:
 
 Create a "central" BimSurfer object, within this object you can load multiple models, but all views are considered to be a view of the all models combined. You can of course create multiple BimSurfer objects, in this case we'll use just one.
 
+
+
 ```
 var bimSurfer = new BimSurfer();
-```
-
-Create a tree model, this tree model keeps track of the tree-specific states of nodes (open/closed) etc...
-```
-var TreeModel treeModel = bimSurfer.newTreeModel();
 ```
 
 Create an ExtJsTree object, this object will have to be defined by the user if there is no example implementation. We intend to make 2 implementations, a Jquery/Bootstrap one and a Dojo version.
@@ -46,22 +43,37 @@ Example of a 3D viewer (this interface is generic for all components)
 ```
 function SceneJsViewer(){
   // A new revision is loaded, a 3D viewer might create a few scenegraph nodes to make sure objects belonging to a certain project/revision are grouped
-  this.loadRevision = function(project, revision){};
+  this.loadModel = function(modelId){};
 
   // Unload a complete revision, this for example happens when a user uploads a new revision, we have to unload the old one first, then load the new one
-  this.unloadRevision = function(poid, roid){};
+  this.unloadModel = function(modelId){};
 
   // Visibility of a list of objects is changed, this is done with a list for performance reasons, sometimes 1000s of objects change visibility at once
   this.objectVisibilityChanged = function(objects){};
 
   // A new node was selected, origin is a reference to the component from where the event originated
   // groupId is generic name, typically a BIMserver "roid" will be used to group objects per revision
-  this.selected = function(origin, groupId, id){};
+  this.selectedPrimary = function(modelId, object){};
 
   // A node was deselected
-  this.unselected = function(groupId, id){};
+  this.unselectedPrimary = function(modelId, object){};
+
+  // A list of objects was selected to be included in the secondary selection, previous objects in the secondary selection are also still selected
+  this.selectedSecondary = function(objects){};
+
+  // A list of objects was removed from the secondary selection
+  this.unselectedSecondary = function(objects){};
 
   // Cleanup
   this.close = function(){};
 }
 ```
+
+The object's used in some of the calls in the previous code section should have the following properties:
+```
+transient: {
+  mode: 0 | 1 | 2
+}
+```
+
+The transient object contains properties that are considered to be short-lived (e.a. not stored in a database).
